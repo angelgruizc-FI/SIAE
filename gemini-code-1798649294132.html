@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIAE - Réplica Educativa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- VISTA 1: INICIO DE SESIÓN -->
+  <section id="login-view">
+    <div class="floating-squares">
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+    </div>
+
+    <button class="login-top-btn left" title="Inicio" type="button">⌂</button>
+    <button class="login-top-btn right" title="Ayuda" type="button" onclick="alert('Demo educativa: ingresa cualquier NIP y resuelve la suma del captcha.')">?</button>
+
+    <form class="login-box" id="login-form">
+      <h1>Bienvenido al SIAE</h1>
+
+      <input
+        type="text"
+        id="cuenta-input"
+        class="login-input"
+        placeholder="Número de cuenta"
+        value="424088493"
+        required
+      />
+
+      <input
+        type="password"
+        id="nip-input"
+        class="login-input"
+        placeholder="NIP"
+        required
+      />
+
+      <div class="captcha-row">
+        <div class="captcha-display" id="captcha-question">9 + 4 =</div>
+        <input
+          type="text"
+          id="captcha-input"
+          class="login-input captcha-input"
+          placeholder="Captcha"
+          autocomplete="off"
+          required
+        />
+      </div>
+
+      <button type="submit" class="login-btn">Acceder</button>
+      <div class="login-error" id="login-error"></div>
+    </form>
+  </section>
+
+  <!-- VISTA 2: PANEL DE CONTROL (SIAE) -->
+  <section id="app-view" class="hidden">
+    <header class="top-header">
+      <div class="header-left">
+        <img src="logo.svg" alt="Escudo UNAM" class="unam-logo unam-logo-header" />
+        <div class="header-titles">
+          <strong>Universidad Nacional Autónoma de México</strong>
+          Dirección General de Administración Escolar<br />
+          Subdirección de Sistemas de Registro Escolar<br />
+          Sistema Integral de Administración Escolar
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="logo-dgae">
+          <span>DGAE</span>
+          <span>UNAM</span>
+        </div>
+        <div class="logo-siae">SIAE</div>
+      </div>
+    </header>
+
+    <div class="user-bar">
+      <button class="user-bar-btn" title="Inicio" type="button" onclick="showSubView('welcome')">⌂</button>
+      <button class="user-bar-btn" title="Mostrar/Ocultar menú" type="button" onclick="toggleSidebar()">☰</button>
+      <span>👤 <strong>Ruiz Carrasco Angel Gabriel</strong></span>
+    </div>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button type="button" onclick="toggleSubmenu()">▾ Registros Académicos</button>
+            <ul class="nav-sublist" id="submenu-registros">
+              <li>
+                <button type="button" id="btn-trayectoria" onclick="showSubView('trayectoria')">
+                  Trayectoria Escolar
+                </button>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item"><button type="button" onclick="alert('Sección de ejemplo: Trámites Escolares')">▸ Trámites Escolares</button></li>
+          <li class="nav-item"><button type="button" onclick="alert('Sección de ejemplo: Seguridad')">▸ Seguridad</button></li>
+          <li class="nav-item"><button type="button" onclick="alert('Sección de ejemplo: Directorio')">▸ Directorio</button></li>
+          <li class="nav-item"><button type="button" onclick="alert('Sección de ejemplo: Ayuda')">▸ Ayuda</button></li>
+          <li class="nav-item"><button type="button" onclick="logout()">▸ Cerrar Sesión</button></li>
+        </ul>
+
+        <div class="sidebar-watermark">
+          <div class="big-num">475+</div>
+          <div class="sub-txt">UNIVERSIDAD<br />DE MÉXICO</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+
+        <!-- SUBVISTA A: BIENVENIDA -->
+        <div id="subview-welcome">
+          <div class="welcome-banner">
+            <div class="banner-body">
+              <h2>Súmate</h2>
+              <p>
+                en la generación de una <strong>UNAM</strong> cada vez
+                <strong>MÁS ACCESIBLE</strong> e <strong>INCLUYENTE</strong>
+                contestando el siguiente cuestionario
+              </p>
+            </div>
+            <div class="banner-footer">
+              <span>UNAM</span>
+              <span>DGAE UNAM</span>
+              <span>UNAM Inclusiva</span>
+              <span>unapdi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBVISTA B: TRAYECTORIA ACADÉMICA -->
+        <div id="subview-trayectoria" class="doc-container hidden">
+          <div class="doc-header">
+            <img src="logo.svg" alt="Escudo UNAM" class="unam-logo unam-logo-doc" />
+            <div class="doc-header-center">
+              <strong>UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO</strong>
+              DIRECCIÓN GENERAL DE ADMINISTRACIÓN ESCOLAR<br />
+              SUBDIRECCIÓN DE SISTEMAS DE REGISTRO ESCOLAR<br />
+              SISTEMA INTEGRAL DE ADMINISTRACIÓN ESCOLAR
+            </div>
+            <div class="logo-dgae" style="text-align:right;">
+              <span style="color:#002b5c;">DGAE</span>
+              <span style="color:#c59b27;">UNAM</span>
+            </div>
+          </div>
+
+          <div class="doc-title-block">
+            <h2>Trayectoria académica</h2>
+          </div>
+
+          <div class="student-profile-row">
+            <div class="photo-wrapper" onclick="document.getElementById('photo-uploader').click()" title="Haz clic para cambiar la foto">
+              <img
+                id="student-photo"
+                src="foto_usuario.jpg"
+                alt="Foto del estudiante"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%22135%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23dde3ea%22/><circle cx=%2255%22 cy=%2248%22 r=%2222%22 fill=%22%238a99ad%22/><path d=%22M20 125 C20 92 90 92 90 125%22 fill=%22%238a99ad%22/><text x=%2255%22 y=%22130%22 font-size=%229%22 text-anchor=%22middle%22 fill=%22%23333%22 font-family=%22Arial%22>Clic para foto</text></svg>'"
+              />
+              <div class="photo-hint">Cargar foto</div>
+              <input type="file" id="photo-uploader" accept="image/*" class="hidden" onchange="loadUserPhoto(event)" />
+            </div>
+
+            <table class="student-id-table">
+              <tr>
+                <th>CUENTA</th>
+                <td id="display-cuenta">424088493</td>
+              </tr>
+              <tr>
+                <th>NOMBRE</th>
+                <td>RUIZ CARRASCO ANGEL GABRIEL</td>
+              </tr>
+            </table>
+
+            <div class="student-actions">
+              <span class="badge-aviso">¡Aviso Importante!</span>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn-servicios" type="button">SERVICIOS UNAM A</button>
+                <div class="imss-box">IMSS</div>
+              </div>
+            </div>
+          </div>
+
+          <table class="siae-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>PLANTEL</th>
+                <th>CARRERA</th>
+                <th>TURNO</th>
+                <th>PLAN DE ESTUDIOS</th>
+                <th>NOMBRE DEL PLAN DE ESTUDIOS</th>
+                <th>GENERACIÓN</th>
+                <th>INGRESO</th>
+                <th>SISTEMA</th>
+                <th>AÑO PLAN EST</th>
+                <th>AÑO PRIMER INS</th>
+                <th>AÑO ÚLTIMA INS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="radio" name="plan" checked /></td>
+                <td>0011</td>
+                <td>135</td>
+                <td>-</td>
+                <td>4217</td>
+                <td class="left">ING EN SISTEMAS BIOMEDICOS-LOGIS.HOSPITALARIA</td>
+                <td>2024</td>
+                <td>58</td>
+                <td>27</td>
+                <td>2021-2</td>
+                <td>2024-2</td>
+                <td>2026-1</td>
+              </tr>
+              <tr>
+                <td><input type="radio" name="plan" /></td>
+                <td>0011</td>
+                <td>135</td>
+                <td>-</td>
+                <td>4217</td>
+                <td class="left">ING EN SISTEMAS BIOMEDICOS-LOGIS.HOSPITALARIA</td>
+                <td>2024</td>
+                <td>58</td>
+                <td>27</td>
+                <td>2021-2</td>
+                <td>2024-2</td>
+                <td>2026-1</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="table-legend">
+            C-CAMBIO DE CARRERA &nbsp; P-CAMBIO DE PLANTEL &nbsp; R-RENUNCIA DE CARRERA<br />
+            M-CAMBIO DE SISTEMA &nbsp; E-CAMBIO DE ESPECIALIDAD &nbsp; V-MES A TERMINAR
+          </div>
+
+          <div class="consult-bar">
+            <select id="consulta-tipo">
+              <option value="historia">Historia Académica</option>
+              <option value="avance">Avance de Créditos</option>
+            </select>
+            <button type="button" onclick="showSubView('historia')">Consultar</button>
+          </div>
+        </div>
+
+        <!-- SUBVISTA C: HISTORIA ACADÉMICA -->
+        <div id="subview-historia" class="doc-container hidden">
+          <button type="button" class="back-link" onclick="showSubView('trayectoria')">← Volver a Trayectoria Académica</button>
+
+          <div class="doc-header">
+            <img src="logo.svg" alt="Escudo UNAM" class="unam-logo unam-logo-doc" />
+            <div class="doc-header-center">
+              <strong>UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO</strong>
+              DIRECCIÓN GENERAL DE ADMINISTRACIÓN ESCOLAR<br />
+              SUBDIRECCIÓN DE SISTEMAS DE REGISTRO ESCOLAR<br />
+              SISTEMA INTEGRAL DE ADMINISTRACIÓN ESCOLAR
+            </div>
+            <div class="logo-dgae" style="text-align:right;">
+              <span style="color:#002b5c;">DGAE</span>
+              <span style="color:#c59b27;">UNAM</span>
+            </div>
+          </div>
+
+          <div class="doc-title-block">
+            <h2>Historia Académica</h2>
+            <div class="subtitle">(Documento no Oficial)</div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-row">
+              <span><strong>NÚMERO DE CUENTA:</strong> <span id="hist-cuenta">424088493</span></span>
+              <span><strong>NOMBRE:</strong> RUIZ CARRASCO ANGEL GABRIEL</span>
+              <span><strong>AÑO DE INGRESO:</strong> 2024</span>
+            </div>
+            <div class="meta-row">
+              <span><strong>PLANTEL:</strong> 0011 &nbsp; FACULTAD DE INGENIERÍA</span>
+            </div>
+            <div class="meta-row">
+              <span><strong>CARRERA:</strong> 135 &nbsp;&nbsp; <strong>PLAN DE ESTUDIOS:</strong> 4217 - ING EN SISTEMAS BIOMEDICOS-LOGIS.HOSPITALARIA</span>
+            </div>
+          </div>
+
+          <div class="summary-boxes">
+            <div class="summary-card">
+              <h4>AVANCE DE CRÉDITOS</h4>
+              <table class="summary-mini-table">
+                <tr><td>OBLIGATORIOS</td><td>234</td><td>de</td><td>370</td><td>63.24 %</td></tr>
+                <tr><td>OPTATIVOS</td><td>4</td><td>de</td><td>62</td><td>6.45 %</td></tr>
+                <tr><td><strong>TOTALES</strong></td><td><strong>238</strong></td><td>de</td><td><strong>432</strong></td><td><strong>55.09 %</strong></td></tr>
+              </table>
+            </div>
+
+            <div class="summary-card">
+              <h4>ASIGNATURAS</h4>
+              <table class="summary-mini-table">
+                <tr><td>APROBADAS</td><td style="text-align:right;">31</td></tr>
+                <tr><td>NO APROBADAS</td><td style="text-align:right;">2</td></tr>
+                <tr><td><strong>TOTAL</strong></td><td style="text-align:right;"><strong>33</strong></td></tr>
+              </table>
+            </div>
+
+            <div class="summary-card">
+              <h4>PROMEDIO</h4>
+              <div class="promedio-value">8.51</div>
+            </div>
+          </div>
+
+          <table class="siae-table">
+            <thead>
+              <tr>
+                <th>CLAVE PLANTEL</th>
+                <th>CLAVE ASIGNATURA</th>
+                <th>CRÉDITOS</th>
+                <th>TIPO</th>
+                <th>NOMBRE DE LA ASIGNATURA</th>
+                <th>CALIFICACIÓN</th>
+                <th>TIPO DE EXAMEN</th>
+                <th>PERIODO</th>
+                <th>FOLIO ACTA</th>
+                <th>GRUPO</th>
+                <th>ORD</th>
+                <th>EXT</th>
+              </tr>
+            </thead>
+            <tbody id="historia-tbody"></tbody>
+          </table>
+
+          <p class="doc-disclaimer">
+            "Esta Historia Académica muestra el registro de las asignaturas inscritas por el alumno o la alumna, así como las calificaciones obtenidas en estas. El promedio oficial de las asignaturas aprobadas se expresará en un Certificado de Estudios Parcial o Íntegro o en una Constancia de Créditos y Promedio, conforme a lo establecido en el plan de estudios y en la Legislación Universitaria."
+          </p>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
